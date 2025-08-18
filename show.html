@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="zh-TW">
+<html>
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <title>PDF Viewer</title>
   <style>
-    html, body {
+    body, html {
       margin: 0;
+      padding: 0;
       height: 100%;
-      background: #000;
     }
     iframe {
       width: 100%;
@@ -17,17 +17,17 @@
   </style>
 </head>
 <body>
-<script>
-  // 支援 ?file= 或 ?src= 參數
-  const params = new URLSearchParams(window.location.search);
-  const file = params.get("file") || params.get("src");
-
-  if (file) {
-    // 內嵌顯示 PDF
-    document.body.innerHTML = `<iframe src="${file}" allow="fullscreen"></iframe>`;
-  } else {
-    document.body.innerHTML = "<h2 style='color:white;text-align:center;margin-top:40px;'>⚠️ 缺少檔案參數 ?file= 或 ?src=</h2>";
-  }
-</script>
+  <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    let file = urlParams.get('file') || urlParams.get('src');
+    if (!file) {
+      document.body.innerHTML = "<p style='color:red;text-align:center;margin-top:2em'>❌ 缺少 ?file= 或 ?src= 參數</p>";
+    } else {
+      // 拼出完整的 GitHub Pages URL
+      let fullPath = location.origin + "/" + file;
+      document.body.innerHTML =
+        `<iframe src="https://docs.google.com/viewer?embedded=true&url=${encodeURIComponent(fullPath)}"></iframe>`;
+    }
+  </script>
 </body>
 </html>
