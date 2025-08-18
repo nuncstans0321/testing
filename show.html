@@ -1,21 +1,32 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-TW">
 <head>
-<meta charset="UTF-8">
-<title>PDF Viewer</title>
-<style>
-  body { margin:0; background:#000; }
-  iframe { width:100vw; height:100vh; border:none; }
-</style>
+  <meta charset="UTF-8">
+  <title>PDF Viewer</title>
+  <style>
+    html, body {
+      margin: 0;
+      height: 100%;
+      background: #000;
+    }
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+  </style>
 </head>
 <body>
 <script>
+  // 支援 ?file= 或 ?src= 參數
   const params = new URLSearchParams(window.location.search);
   const file = params.get("file") || params.get("src");
-  if(file) {
-    document.write('<iframe src="' + file + '"></iframe>');
+
+  if (file) {
+    // 內嵌顯示 PDF
+    document.body.innerHTML = `<iframe src="${file}" allow="fullscreen"></iframe>`;
   } else {
-    document.write('<h1 style="color:white;text-align:center;">No file specified</h1>');
+    document.body.innerHTML = "<h2 style='color:white;text-align:center;margin-top:40px;'>⚠️ 缺少檔案參數 ?file= 或 ?src=</h2>";
   }
 </script>
 </body>
