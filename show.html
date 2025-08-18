@@ -1,13 +1,27 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh-TW">
 <head>
-  <meta charset="utf-8">
-  <title>PDF Viewer</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PDF 預覽</title>
   <style>
-    body, html {
+    body {
       margin: 0;
       padding: 0;
-      height: 100%;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      font-family: sans-serif;
+    }
+    header {
+      background: #333;
+      color: #fff;
+      padding: 10px;
+      text-align: center;
+    }
+    .viewer {
+      flex: 1;
+      display: flex;
     }
     iframe {
       width: 100%;
@@ -17,17 +31,18 @@
   </style>
 </head>
 <body>
+  <header>
+    <h2>PDF 預覽</h2>
+  </header>
+  <div class="viewer">
+    <iframe id="pdfFrame"></iframe>
+  </div>
+
   <script>
-    const urlParams = new URLSearchParams(window.location.search);
-    let file = urlParams.get('file') || urlParams.get('src');
-    if (!file) {
-      document.body.innerHTML = "<p style='color:red;text-align:center;margin-top:2em'>❌ 缺少 ?file= 或 ?src= 參數</p>";
-    } else {
-      // 拼出完整的 GitHub Pages URL
-      let fullPath = location.origin + "/" + file;
-      document.body.innerHTML =
-        `<iframe src="https://docs.google.com/viewer?embedded=true&url=${encodeURIComponent(fullPath)}"></iframe>`;
-    }
+    // 從網址取得 ?file=xxx.pdf
+    const params = new URLSearchParams(window.location.search);
+    const file = params.get("file") || "62017.pdf"; // 預設顯示 62017.pdf
+    document.getElementById("pdfFrame").src = file;
   </script>
 </body>
 </html>
