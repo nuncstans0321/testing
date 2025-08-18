@@ -2,47 +2,43 @@
 <html lang="zh-TW">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>PDF 預覽</title>
   <style>
     body {
       margin: 0;
-      padding: 0;
       height: 100vh;
-      display: flex;
-      flex-direction: column;
-      font-family: sans-serif;
-    }
-    header {
-      background: #333;
+      background: #222;
       color: #fff;
-      padding: 10px;
-      text-align: center;
-    }
-    .viewer {
-      flex: 1;
+      font-family: Arial, sans-serif;
       display: flex;
+      justify-content: center;
+      align-items: center;
     }
     iframe {
       width: 100%;
       height: 100%;
       border: none;
     }
+    .loading {
+      font-size: 20px;
+      color: #aaa;
+    }
   </style>
 </head>
 <body>
-  <header>
-    <h2>PDF 預覽</h2>
-  </header>
-  <div class="viewer">
-    <iframe id="pdfFrame"></iframe>
-  </div>
-
+  <div id="loading" class="loading">正在載入 PDF...</div>
   <script>
-    // 從網址取得 ?file=xxx.pdf
-    const params = new URLSearchParams(window.location.search);
-    const file = params.get("file") || "62017.pdf"; // 預設顯示 62017.pdf
-    document.getElementById("pdfFrame").src = file;
+    const urlParams = new URLSearchParams(window.location.search);
+    const file = urlParams.get('src');
+
+    if (file) {
+      const iframe = document.createElement('iframe');
+      iframe.src = file;
+      iframe.onload = () => document.getElementById('loading').remove();
+      document.body.appendChild(iframe);
+    } else {
+      document.getElementById('loading').textContent = "❌ 缺少 src 參數";
+    }
   </script>
 </body>
 </html>
